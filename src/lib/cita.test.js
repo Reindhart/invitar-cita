@@ -55,11 +55,11 @@ test('carta escapada y con saltos de línea', () => {
 	assert.ok(html.includes('<br>hola') && !html.includes('<img>'));
 });
 
-test('máximo 3 peticiones cada 30 minutos por cliente', () => {
+test('máximo 12 peticiones cada 30 minutos por cliente', () => {
 	const min = 60_000;
-	for (const t of [0, 1, 2]) assert.equal(esperaPara('a', t * min), 0);
-	assert.equal(esperaPara('a', 10 * min), 20 * 60);
-	assert.equal(esperaPara('b', 10 * min), 0);
+	for (let t = 0; t < 12; t++) assert.equal(esperaPara('a', t * min), 0);
+	assert.equal(esperaPara('a', 12 * min), 18 * 60);
+	assert.equal(esperaPara('b', 12 * min), 0);
 	assert.equal(esperaPara('a', 30 * min), 0);
 	assert.ok(esperaPara('a', 30 * min) > 0);
 });

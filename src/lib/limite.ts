@@ -1,4 +1,4 @@
-export const MAXIMO = 3;
+export const MAXIMO = 12;
 const VENTANA = 30 * 60_000;
 
 // shortcut: memoria de una sola instancia (se reinicia con cada despliegue o arranque en frío);
