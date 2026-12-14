@@ -3,6 +3,7 @@
 	import { Spring } from 'svelte/motion';
 	import { fade } from 'svelte/transition';
 	import { PATRON_CORREO, fechaLarga, lugarLejos } from '#lib/cita.ts';
+	import Carta from '#lib/components/Carta.svelte';
 	import Calendario from '#lib/components/Calendario.svelte';
 	import Cocodrilo from '#lib/components/Cocodrilo.svelte';
 	import { PLANES, SUGERENCIA } from '#lib/planes.ts';
@@ -14,7 +15,7 @@
 		['Nuestra cita', 'Nuestra cita']
 	];
 
-	type Envio = 'nada' | 'enviando' | 'ok' | 'error';
+	type Envio = 'nada' | 'enviando' | 'ok' | 'error' | 'limite';
 
 	let etapa = $state(1);
 	let fecha = $state('');
@@ -23,6 +24,8 @@
 	let correo = $state('');
 	let aviso = $state<Envio>('nada'); // correo al anfitrión
 	let copia = $state<Envio>('nada'); // correo a la invitada
+	let mensaje = $state('');
+	let carta = $state<Envio>('nada');
 
 	let triste = $state(false);
 	let contenta = $state(false);
@@ -30,7 +33,7 @@
 
 	const elegido = $derived(PLANES.find((p) => p.nombre === opcion));
 	const plan = $derived(opcion === SUGERENCIA ? `Sugerencia: ${sugerencia.trim()}` : opcion);
-	const ocupado = $derived(aviso === 'enviando' || copia === 'enviando');
+	const ocupado = $derived(aviso === 'enviando' || copia === 'enviando' || carta === 'enviando');
 	const hoy = new Date().toLocaleDateString('sv'); // AAAA-MM-DD en hora local
 
 	const animo = $derived(
@@ -122,14 +125,14 @@
 		etapa = 1;
 	}
 
-	async function enviar(para?: string): Promise<Envio> {
+	async function enviar(extra: { correo?: string; mensaje?: string } = {}): Promise<Envio> {
 		try {
 			const res = await fetch('/api/confirmar', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ plan, fecha, correo: para })
+				body: JSON.stringify({ plan, fecha, ...extra })
 			});
-			return res.ok ? 'ok' : 'error';
+			return res.ok ? 'ok' : res.status === 429 ? 'limite' : 'error';
 		} catch {
 			return 'error';
 		}
@@ -145,13 +148,21 @@
 		if (!opcion || (opcion === SUGERENCIA && !sugerencia.trim())) return;
 		etapa = 4;
 		copia = 'nada';
+		carta = 'nada';
 		avisar();
 	}
 
 	async function enviarCopia(e: SubmitEvent) {
 		e.preventDefault();
 		copia = 'enviando';
-		copia = await enviar(correo);
+		copia = await enviar({ correo });
+	}
+
+	async function enviarCarta(e: SubmitEvent) {
+		e.preventDefault();
+		carta = 'enviando';
+		carta = await enviar({ mensaje });
+		if (carta === 'ok') mensaje = '';
 	}
 </script>
 
@@ -249,9 +260,9 @@
 						<p class="mt-3 text-sm">Un día para guardar en el corazón.</p>
 					</div>
 
-					{#if aviso === 'error'}
+					{#if aviso === 'error' || aviso === 'limite'}
 						<div role="alert" class="alert alert-error">
-							No pude recibir tu respuesta.
+							{aviso === 'limite' ? 'Llegaste al límite, reintenta en 30 minutos.' : 'No pude recibir tu respuesta.'}
 							<button class="btn btn-sm" onclick={avisar}>Reintentar</button>
 						</div>
 					{/if}
@@ -277,9 +288,12 @@
 							</button>
 							{#if copia === 'error'}
 								<p role="alert" class="text-error">No se pudo enviar, intenta de nuevo.</p>
+							{:else if copia === 'limite'}
+								<p role="alert" class="text-error">Llegaste al límite de envíos. Intenta en 30 minutos.</p>
 							{/if}
 						</form>
 					{/if}
+					<Carta bind:mensaje estado={carta} onenviar={enviarCarta} />
 					<div class="flex w-full flex-col gap-2 lg:flex-row-reverse lg:justify-between">
 					<button class="btn btn-outline btn-primary lg:flex-1" disabled={ocupado} onclick={() => (etapa = 3)}>Cambiar el plan</button>
 					<button class="btn btn-ghost btn-sm lg:btn-md" disabled={ocupado} onclick={() => (etapa = 2)}>← Cambiar la fecha</button>

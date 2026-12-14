@@ -33,3 +33,14 @@ export function correoHtml(plan: string, fecha: string) {
 </td></tr>
 </table>`;
 }
+
+export function cartaHtml(mensaje: string, plan: string, fecha: string) {
+	return `
+<div style="background:#f7ecee;padding:24px 12px;">
+	<div style="max-width:440px;margin:auto;padding:28px 24px;background:#fbefd0;border:1px solid #e6c98f;font-family:'Segoe Script','Bradley Hand',cursive;color:#4a2a18;">
+		<p style="margin:0 0 16px;font-size:24px;color:#a3172a;">Una carta para ti &#9829;</p>
+		<p style="margin:0 0 20px;line-height:1.8;word-break:break-word;">${escaparHtml(mensaje).replace(/\r?\n/g, '<br>')}</p>
+		<p style="margin:0;font-size:13px;color:#8a6a4a;">${escaparHtml(plan)} · ${fechaLarga(fecha)}</p>
+	</div>
+</div>`;
+}

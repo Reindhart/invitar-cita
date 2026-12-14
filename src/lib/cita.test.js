@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { celdasDelMes, esCorreo, esFechaValida, escaparHtml, lugarLejos } from './cita.ts';
-import { correoHtml, lookDe } from './correo.ts';
+import { cartaHtml, correoHtml, lookDe } from './correo.ts';
+import { esperaPara } from './limite.ts';
 import { PLANES } from './planes.ts';
 
 test('correo', () => {
@@ -42,10 +43,23 @@ test('calendario', () => {
 	assert.equal(celdasDelMes('2028-02').at(-1), '2028-02-29');
 });
 test('correo con el disfraz del plan', () => {
-	assert.equal(lookDe('Picnic de invierno'), 'picnic');
+	assert.equal(lookDe('Picnic'), 'picnic');
 	assert.equal(lookDe('Sugerencia: ver luces'), 'sugerencia');
 	const html = correoHtml('<b>x</b>', '2026-12-21');
 	assert.ok(html.includes('cid:croco') && html.includes('Lunes, 21 de diciembre'));
 	assert.ok(!html.includes('<b>x</b>'));
 	for (const p of PLANES) assert.ok(existsSync(new URL(`./assets/croco/${p.look}.png`, import.meta.url)), p.look);
+});
+test('carta escapada y con saltos de línea', () => {
+	const html = cartaHtml('<img>\nhola', 'Picnic', '2026-12-21');
+	assert.ok(html.includes('<br>hola') && !html.includes('<img>'));
+});
+
+test('máximo 3 peticiones cada 30 minutos por cliente', () => {
+	const min = 60_000;
+	for (const t of [0, 1, 2]) assert.equal(esperaPara('a', t * min), 0);
+	assert.equal(esperaPara('a', 10 * min), 20 * 60);
+	assert.equal(esperaPara('b', 10 * min), 0);
+	assert.equal(esperaPara('a', 30 * min), 0);
+	assert.ok(esperaPara('a', 30 * min) > 0);
 });

@@ -5,6 +5,8 @@
 	type Animo = 'normal' | 'triste' | 'feliz' | 'sorprendido';
 	let { animo = 'normal', look }: { animo?: Animo; look?: Look } = $props();
 
+	const picara = $derived(look === 'calentar');
+
 	let svg: SVGSVGElement;
 	const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const todos = (sel: string) => [...svg.querySelectorAll<SVGElement>(sel)];
@@ -71,7 +73,16 @@
 		</g>
 
 		<!-- ojos -->
-		{#if animo === 'feliz'}
+		{#if picara}
+			<circle cx="72" cy="48" r="12" fill="#fff" />
+			<circle cx="128" cy="48" r="12" fill="#fff" />
+			<g fill="#26331f">
+				<circle cx="78" cy="52" r="6" />
+				<circle cx="134" cy="52" r="6" />
+			</g>
+			<path d="M59 48 A13 13 0 0 1 85 48 Z M115 48 A13 13 0 0 1 141 48 Z" fill="#6db35a" />
+			<path d="M60 48 H84 M116 48 H140" stroke="#26331f" stroke-width="4" stroke-linecap="round" />
+		{:else if animo === 'feliz'}
 			<path d="M62 52 Q72 39 82 52 M118 52 Q128 39 138 52" fill="none" stroke="#26331f" stroke-width="5" stroke-linecap="round" />
 		{:else}
 			<circle cx="72" cy="48" r="12" fill="#fff" />
@@ -85,7 +96,13 @@
 		{/if}
 
 		<!-- boca -->
-		{#if animo === 'triste'}
+		{#if picara}
+			<path d="M76 107 Q98 119 124 102" fill="none" stroke="#35612b" stroke-width="4" stroke-linecap="round" />
+			<g fill="#ff6f8a" opacity="0.7">
+				<ellipse cx="55" cy="84" rx="11" ry="7" />
+				<ellipse cx="145" cy="84" rx="11" ry="7" />
+			</g>
+		{:else if animo === 'triste'}
 			<path d="M58 34 L84 28 M142 34 L116 28" stroke="#35612b" stroke-width="4" stroke-linecap="round" />
 			<path d="M80 114 Q100 100 120 114" fill="none" stroke="#35612b" stroke-width="4" stroke-linecap="round" />
 			<g fill="#5bb8f0">
@@ -126,13 +143,15 @@
 			<path d="M116 150 q14 2 0 14" fill="none" stroke="#fff" stroke-width="5" />
 			<ellipse cx="98" cy="145" rx="17" ry="4" fill="#6b3f24" />
 			<path d="M90 138 q-6 -8 0 -14 M104 138 q-6 -8 0 -14" fill="none" stroke="#c9b8b8" stroke-width="3" stroke-linecap="round" />
-		{:else if look === 'patinaje'}
-			<path d="M50 62 Q52 6 100 8 Q148 6 150 62" fill="none" stroke="#3f6fb5" stroke-width="6" />
-			<circle cx="50" cy="66" r="13" fill="#5b8fd9" /><circle cx="150" cy="66" r="13" fill="#5b8fd9" />
-			<g fill="#fff" stroke="#888" stroke-width="2">
-				<path d="M62 170 h18 v10 h14 v10 H62 Z" /><path d="M138 170 h-18 v10 h-14 v10 h32 Z" />
-			</g>
-			<path d="M58 195 h40 M102 195 h40" stroke="#9db4c9" stroke-width="4" stroke-linecap="round" />
+		{:else if look === 'tortas'}
+			<!-- torta en telera -->
+			<path d="M54 160 Q56 130 100 130 Q144 130 146 160 Z" fill="#e3a857" />
+			<path d="M82 132 Q76 144 78 158 M118 132 Q124 144 122 158" fill="none" stroke="#b97a2f" stroke-width="3" stroke-linecap="round" />
+			<path d="M52 161 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 Z" fill="#6cc24a" />
+			<rect x="56" y="164" width="88" height="7" rx="3" fill="#d93a2b" />
+			<rect x="54" y="170" width="92" height="7" rx="3" fill="#8a4b2a" />
+			<path d="M72 177 q3 10 7 0 M118 177 q3 8 6 0" fill="#c8210f" />
+			<path d="M55 177 h90 q-4 14 -20 14 H75 q-16 0 -20 -14" fill="#e3a857" />
 		{:else if look === 'cine'}
 			<g stroke="#222" stroke-width="4">
 				<rect x="54" y="37" width="36" height="23" rx="5" fill="#e63946" fill-opacity="0.75" />
@@ -147,13 +166,9 @@
 			<rect x="64" y="29" width="72" height="11" rx="5" fill="#d9ec9a" /><circle cx="100" cy="13" r="7" fill="#fff" />
 			<rect x="76" y="146" width="48" height="36" rx="3" fill="#c8384f" />
 			<path d="M100 146 v36 M76 162 h48 M100 146 q-18 -18 -16 -2 q2 6 16 2 q14 4 16 -2 q2 -16 -16 2" fill="none" stroke="#ffd23f" stroke-width="4" />
-		{:else if look === 'galletas'}
-			<path d="M74 34 V20 Q58 8 76 2 Q86 -8 100 2 Q116 -8 124 2 Q142 8 126 20 V34 Z" fill="#fff" stroke="#bbb" />
-			<g fill="#c07a3e">
-				<circle cx="100" cy="142" r="11" />
-				<path d="M92 150 L72 154 L74 164 L90 162 L82 186 L94 188 L100 172 L106 188 L118 186 L110 162 L126 164 L128 154 L108 150 Z" />
-			</g>
-			<g fill="#fff"><circle cx="96" cy="140" r="2" /><circle cx="104" cy="140" r="2" /><circle cx="100" cy="158" r="2.5" /><circle cx="100" cy="167" r="2.5" /></g>
+		{:else if look === 'calentar'}
+			<path d="M90 182 Q68 172 74 152 Q80 158 84 156 Q80 138 96 124 Q94 142 108 148 Q112 142 110 136 Q128 152 122 168 Q116 184 90 182 Z" fill="#f26b1d" />
+			<path d="M94 180 Q80 172 88 158 Q92 164 94 162 Q94 152 102 146 Q102 158 110 164 Q114 180 94 180 Z" fill="#ffd23f" />
 		{:else if look === 'picnic'}
 			<path d="M72 152 q28 -30 56 0 Z" fill="#e0a04e" />
 			<path d="M70 153 q8 8 15 0 q8 8 15 0 q8 8 15 0 q8 8 15 0 Z" fill="#6cc24a" />
@@ -178,7 +193,17 @@
 
 		<!-- manos, por delante de lo que sostiene -->
 		<ellipse cx="68" cy="156" rx="11" ry="14" fill="#5a9e4b" />
-		<ellipse cx="132" cy="156" rx="11" ry="14" fill="#5a9e4b" />
+		{#if picara}
+			<!-- la otra mano tapa un poco la boca -->
+			<path d="M136 150 Q152 132 128 116" fill="none" stroke="#5a9e4b" stroke-width="14" stroke-linecap="round" />
+			<g fill="#5a9e4b" stroke="#35612b" stroke-width="1.5">
+				<ellipse cx="111" cy="108" rx="7" ry="5" />
+				<ellipse cx="112" cy="116" rx="8" ry="5" />
+				<ellipse cx="124" cy="115" rx="11" ry="12" />
+			</g>
+		{:else}
+			<ellipse cx="132" cy="156" rx="11" ry="14" fill="#5a9e4b" />
+		{/if}
 	</g>
 </svg>
 
