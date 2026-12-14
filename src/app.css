@@ -1,9 +1,58 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: winter --default, dracula --prefersdark, valentine, cupcake;
+  themes: false;
+}
+@plugin "daisyui/theme" {
+  name: "cita";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f7ecee;
+  --color-base-200: #fffaf7;
+  --color-base-300: #e6d3d4;
+  --color-base-content: #4a2b31;
+  --color-primary: #9e2b4a;
+  --color-primary-content: #fff7f8;
+  --color-secondary: #f3d5dc;
+  --color-secondary-content: #6d1f35;
+  --color-error: #b3261e;
+  --color-error-content: #ffffff;
+  --radius-field: 1rem;
+  --radius-box: 1.25rem;
+  --radius-selector: 1rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+@plugin "daisyui/theme" {
+  name: "noche";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #140f1f;
+  --color-base-200: #221a30;
+  --color-base-300: #43354f;
+  --color-base-content: #f6e9ee;
+  --color-primary: #e0617f;
+  --color-primary-content: #25040d;
+  --color-secondary: #4a2740;
+  --color-secondary-content: #ffdbe6;
+  --color-error: #ff8a80;
+  --color-error-content: #330000;
+  --radius-field: 1rem;
+  --radius-box: 1.25rem;
+  --radius-selector: 1rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
 /* Transición gradual suave al cambiar entre modo claro y oscuro */
-html, body {
-  transition: background-color 0.6s ease, color 0.6s ease;
+html, body, .suave {
+  transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+}
+
+/* Monitores grandes: todo está en rem, así que basta con agrandar la base. */
+@media (min-width: 1600px) and (min-height: 850px) {
+  html {
+    font-size: 20px;
+  }
 }

@@ -3,7 +3,17 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			// Antes de pintar, para que no parpadee el tema.
+			let tema;
+			try {
+				tema = localStorage.getItem('tema');
+			} catch {}
+			document.documentElement.dataset.theme =
+				tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'noche' : 'cita');
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

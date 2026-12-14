@@ -1,6 +1,14 @@
 import { json } from '@sveltejs/kit';
 import { MY_MAIL, RESEND_API_KEY } from '$app/env/private';
-import { esCorreo, esFechaValida, escaparHtml, fechaLarga } from '#lib/cita.ts';
+import { esCorreo, esFechaValida } from '#lib/cita.ts';
+import { correoHtml, lookDe } from '#lib/correo.ts';
+
+// Van dentro del código del servidor: en Vercel no hay que leer archivos del disco.
+const CROCOS = import.meta.glob('../../../lib/assets/croco/*.png', {
+	query: '?inline',
+	import: 'default',
+	eager: true
+});
 
 // Sin `correo` avisa al anfitrión; con `correo` envía la confirmación a la invitada.
 // shortcut: sin límite de peticiones, agregarlo si alguien abusa del endpoint.
@@ -24,16 +32,15 @@ export async function POST({ request }) {
 				from: 'Invitación Especial <citas@penguinapple.com.mx>',
 				to: [correo ?? MY_MAIL],
 				subject: '✨ ¡Cita Confirmada! ✨',
-				html: `
-					<div style="font-family: sans-serif; max-width: 500px; margin: auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px;">
-						<h2 style="color: #0f172a;">¡Nos vemos pronto! ❄️🎄</h2>
-						<p>Tenemos una cita con estos detalles:</p>
-						<ul style="line-height: 1.8;">
-							<li><strong>Plan:</strong> ${escaparHtml(plan)}</li>
-							<li><strong>Fecha:</strong> ${fechaLarga(fecha)}</li>
-						</ul>
-					</div>
-				`
+				html: correoHtml(plan, fecha),
+				attachments: [
+					{
+						filename: 'cocodrilo.png',
+						content_id: 'croco',
+						// El data URL sin su prefijo es el base64 que pide Resend.
+						content: String(CROCOS[`../../../lib/assets/croco/${lookDe(plan)}.png`]).split(',')[1]
+					}
+				]
 			})
 		});
 

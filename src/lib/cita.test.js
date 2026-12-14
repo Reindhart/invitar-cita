@@ -1,7 +1,10 @@
 // @ts-nocheck
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { esCorreo, esFechaValida, escaparHtml, lugarLejos } from './cita.ts';
+import { celdasDelMes, esCorreo, esFechaValida, escaparHtml, lugarLejos } from './cita.ts';
+import { correoHtml, lookDe } from './correo.ts';
+import { PLANES } from './planes.ts';
 
 test('correo', () => {
 	assert.ok(esCorreo('a@b.com'));
@@ -30,4 +33,19 @@ test('el botón queda dentro de la pantalla y lejos del puntero', () => {
 		assert.ok(x >= 16 && y >= 16 && x + 80 <= 344 && y + 48 <= 624);
 		assert.ok(Math.hypot(x + 40 - p.x, y + 24 - p.y) > 100);
 	}
+});
+
+test('calendario', () => {
+	const dic = celdasDelMes('2026-12');
+	assert.equal(dic.indexOf('2026-12-01'), 1); // martes
+	assert.equal(dic.at(-1), '2026-12-31');
+	assert.equal(celdasDelMes('2028-02').at(-1), '2028-02-29');
+});
+test('correo con el disfraz del plan', () => {
+	assert.equal(lookDe('Picnic de invierno'), 'picnic');
+	assert.equal(lookDe('Sugerencia: ver luces'), 'sugerencia');
+	const html = correoHtml('<b>x</b>', '2026-12-21');
+	assert.ok(html.includes('cid:croco') && html.includes('Lunes, 21 de diciembre'));
+	assert.ok(!html.includes('<b>x</b>'));
+	for (const p of PLANES) assert.ok(existsSync(new URL(`./assets/croco/${p.look}.png`, import.meta.url)), p.look);
 });

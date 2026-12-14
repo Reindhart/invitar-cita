@@ -13,6 +13,17 @@ export function fechaLarga(iso: string) {
 	});
 }
 
+// Celdas de un mes 'AAAA-MM' en semanas que empiezan en lunes; null = hueco.
+export function celdasDelMes(mes: string): (string | null)[] {
+	const [a, m] = mes.split('-').map(Number);
+	const huecos = (new Date(Date.UTC(a, m - 1, 1)).getUTCDay() + 6) % 7;
+	const dias = new Date(Date.UTC(a, m, 0)).getUTCDate();
+	return [
+		...Array<null>(huecos).fill(null),
+		...Array.from({ length: dias }, (_, i) => `${mes}-${String(i + 1).padStart(2, '0')}`)
+	];
+}
+
 export function esFechaValida(v: unknown, ahora = Date.now()): v is string {
 	if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
 	const t = Date.parse(`${v}T00:00:00Z`);
