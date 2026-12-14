@@ -1,0 +1,4 @@
+engineStrict: true
+allowBuilds:
+  '@tsparticles/engine': true
+  esbuild: true

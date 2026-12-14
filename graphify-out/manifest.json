@@ -1,0 +1,122 @@
+{
+  "C:\\_Proyectos\\invitacion-cita\\.vscode\\extensions.json": {
+    "mtime": 1797227422.402963,
+    "seen": 1797230545.7165031,
+    "ast_hash": "be4fe261fe8fa8204058a4517101dbb6",
+    "semantic_hash": "be4fe261fe8fa8204058a4517101dbb6"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\.vscode\\settings.json": {
+    "mtime": 1797227422.4014616,
+    "seen": 1797230545.71651,
+    "ast_hash": "bb97b5c48786209df82e0bfb86a4505a",
+    "semantic_hash": "bb97b5c48786209df82e0bfb86a4505a"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\package.json": {
+    "mtime": 1797230488.7677543,
+    "seen": 1797230545.7165127,
+    "ast_hash": "3d070d45c7cba9e6d17e943a9e94bb17",
+    "semantic_hash": "3d070d45c7cba9e6d17e943a9e94bb17"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\pnpm-workspace.yaml": {
+    "mtime": 1797227550.0868,
+    "seen": 1797230545.716514,
+    "ast_hash": "c05809ca9de362a6a068de4c4b219918",
+    "semantic_hash": "c05809ca9de362a6a068de4c4b219918"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\src\\app.css": {
+    "mtime": 1797227807.9743495,
+    "seen": 1797230545.716516,
+    "ast_hash": "b6e2ab47709b1577900fc5131144e4c9",
+    "semantic_hash": "b6e2ab47709b1577900fc5131144e4c9"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\src\\app.d.ts": {
+    "mtime": 1797227420.1641645,
+    "seen": 1797230545.7165174,
+    "ast_hash": "78b56494b3f78d7f9bacda13678f159e",
+    "semantic_hash": "78b56494b3f78d7f9bacda13678f159e"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\src\\env.ts": {
+    "mtime": 1797230482.0082946,
+    "seen": 1797230545.7165186,
+    "ast_hash": "4ccfbf309f6a6b8d2f57173ffc9e96b9",
+    "semantic_hash": "4ccfbf309f6a6b8d2f57173ffc9e96b9"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\src\\lib\\cita.test.js": {
+    "mtime": 1797230483.9228857,
+    "seen": 1797230545.7165196,
+    "ast_hash": "d911143b1399179dab50486c298e9075",
+    "semantic_hash": "d911143b1399179dab50486c298e9075"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\src\\lib\\cita.ts": {
+    "mtime": 1797230483.100298,
+    "seen": 1797230545.7165213,
+    "ast_hash": "092be6616da9278735de746adb6fea89",
+    "semantic_hash": "092be6616da9278735de746adb6fea89"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\src\\lib\\index.ts": {
+    "mtime": 1797227420.1646628,
+    "seen": 1797230545.7165222,
+    "ast_hash": "b9a1cc18bc76d7aa5c4ad4bba9c78f3a",
+    "semantic_hash": "b9a1cc18bc76d7aa5c4ad4bba9c78f3a"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\src\\routes\\+layout.svelte": {
+    "mtime": 1797230486.56504,
+    "seen": 1797230545.716524,
+    "ast_hash": "1a24b80122232dbedda38106c2867573",
+    "semantic_hash": "1a24b80122232dbedda38106c2867573"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\src\\routes\\+page.svelte": {
+    "mtime": 1797230485.5950038,
+    "seen": 1797230545.7165253,
+    "ast_hash": "1ceed37b2db3e588cfad55c94f2a844f",
+    "semantic_hash": "1ceed37b2db3e588cfad55c94f2a844f"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\src\\routes\\api\\confirmar\\+server.js": {
+    "mtime": 1797230484.7515666,
+    "seen": 1797230545.7165263,
+    "ast_hash": "7c0a6c4a983938815720aaeaae163470",
+    "semantic_hash": "7c0a6c4a983938815720aaeaae163470"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\tsconfig.json": {
+    "mtime": 1797227420.1666665,
+    "seen": 1797230545.7165277,
+    "ast_hash": "b151a8a5a0e2645ea5c3e05c94896c2a",
+    "semantic_hash": "b151a8a5a0e2645ea5c3e05c94896c2a"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\vite.config.ts": {
+    "mtime": 1797227422.3934598,
+    "seen": 1797230545.716529,
+    "ast_hash": "d7f0c618770b97d1cfd05a1d85e9d07c",
+    "semantic_hash": "d7f0c618770b97d1cfd05a1d85e9d07c"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\README.md": {
+    "mtime": 1797227422.4199603,
+    "seen": 1797230545.7165303,
+    "ast_hash": "1685cf26285a8753cd4e0d0b342b0c98",
+    "semantic_hash": "1685cf26285a8753cd4e0d0b342b0c98"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\proyecto-cita.md": {
+    "mtime": 1797230203.7318878,
+    "seen": 1797230545.7165318,
+    "ast_hash": "9e678f73746d62f0df7646f9318120ea",
+    "semantic_hash": "9e678f73746d62f0df7646f9318120ea"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\src\\app.html": {
+    "mtime": 1797230487.670839,
+    "seen": 1797230545.716533,
+    "ast_hash": "4f6444ca234da7044a8bd09ab407e6fe",
+    "semantic_hash": "4f6444ca234da7044a8bd09ab407e6fe"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\static\\robots.txt": {
+    "mtime": 1797227361.0979998,
+    "seen": 1797230545.716534,
+    "ast_hash": "d2ab914a1820906bd49451cb0a108119",
+    "semantic_hash": "d2ab914a1820906bd49451cb0a108119"
+  },
+  "C:\\_Proyectos\\invitacion-cita\\src\\lib\\assets\\favicon.svg": {
+    "mtime": 1797227361.0909994,
+    "seen": 1797230545.7165353,
+    "ast_hash": "a0d1b540c1b9a2a920d5f6cae983118a",
+    "semantic_hash": "a0d1b540c1b9a2a920d5f6cae983118a"
+  }
+}
