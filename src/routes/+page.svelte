@@ -31,6 +31,14 @@
 	let contenta = $state(false);
 	let aceptado = false;
 
+	// "Sorpréndeme" y "Sugiere algo" (las 2 últimas) salen en todas las páginas.
+	const POR_PAGINA = 6;
+	const FIJOS = PLANES.slice(-2);
+	const NORMALES = PLANES.slice(0, -2);
+	const PAGINAS = Math.ceil(NORMALES.length / POR_PAGINA);
+	let pagina = $state(0);
+	const visibles = $derived([...NORMALES.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA), ...FIJOS]);
+
 	const elegido = $derived(PLANES.find((p) => p.nombre === opcion));
 	const plan = $derived(opcion === SUGERENCIA ? `Sugerencia: ${sugerencia.trim()}` : opcion);
 	const ocupado = $derived(aviso === 'enviando' || copia === 'enviando' || carta === 'enviando');
@@ -220,15 +228,25 @@
 					<form class="flex w-full flex-col gap-4" onsubmit={confirmarPlan}>
 						<fieldset class="grid grid-cols-2 gap-2">
 							<legend class="sr-only">Opciones de cita</legend>
-							{#each PLANES as p (p.nombre)}
+							{#each visibles as p (p.nombre)}
 								<label class="rounded-box border-base-300 bg-base-200 has-checked:border-primary has-checked:bg-secondary has-checked:text-secondary-content has-focus-visible:outline-primary flex cursor-pointer flex-col gap-1 border p-3 text-left lg:grid lg:grid-cols-[auto_1fr] lg:content-center lg:gap-x-3 lg:gap-y-0 lg:py-2 has-focus-visible:outline-2">
-									<input type="radio" class="sr-only" name="plan" value={p.nombre} required bind:group={opcion} />
+									<input type="radio" class="sr-only" name="plan" value={p.nombre} bind:group={opcion} />
 									<span class="text-2xl lg:row-span-2 lg:self-center" aria-hidden="true">{p.icono}</span>
 									<span class="font-serif leading-tight">{p.nombre}</span>
 									<span class="text-xs opacity-70">{p.detalle}</span>
 								</label>
 							{/each}
 						</fieldset>
+						<nav class="flex items-center justify-center gap-3" aria-label="Páginas de opciones">
+							<button type="button" class="btn btn-circle btn-sm btn-outline btn-primary" aria-label="Opciones anteriores" disabled={pagina === 0} onclick={() => pagina--}>‹</button>
+							<div class="flex gap-1.5" aria-hidden="true">
+								{#each { length: PAGINAS }, i (i)}
+									<span class="h-2 rounded-full transition-all {i === pagina ? 'bg-primary w-5' : 'bg-base-300 w-2'}"></span>
+								{/each}
+							</div>
+							<span class="text-sm opacity-70" aria-live="polite">Página {pagina + 1} de {PAGINAS}</span>
+							<button type="button" class="btn btn-circle btn-sm btn-outline btn-primary" aria-label="Más opciones" disabled={pagina === PAGINAS - 1} onclick={() => pagina++}>›</button>
+						</nav>
 						{#if opcion === SUGERENCIA}
 							<input
 								class="input w-full"

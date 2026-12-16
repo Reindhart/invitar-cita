@@ -180,6 +180,63 @@
 			<g transform="rotate(-12 84 160)"><rect x="68" y="146" width="30" height="30" rx="6" fill="#fff" stroke="#999" /><g fill="#222"><circle cx="76" cy="154" r="3" /><circle cx="83" cy="161" r="3" /><circle cx="90" cy="168" r="3" /></g></g>
 			<path d="M108 148 h26 v24 q-13 9 -26 0 Z" fill="#c8384f" />
 			<path d="M134 154 q11 2 0 13" fill="none" stroke="#c8384f" stroke-width="4" />
+		{:else if look === 'parque'}
+			<path d="M68 36 Q100 4 132 36 Z" fill="#3f8fd9" />
+			<path d="M120 33 h28 q4 4 -2 7 h-26 Z" fill="#2d6fb0" />
+			<path d="M134 150 L168 44" stroke="#888" stroke-width="1.5" />
+			<ellipse cx="168" cy="28" rx="14" ry="17" fill="#e63946" />
+		{:else if look === 'gotcha'}
+			<path d="M44 48 H156" stroke="#333" stroke-width="6" />
+			<g fill="#ffd23f" fill-opacity="0.45" stroke="#333" stroke-width="4">
+				<rect x="56" y="34" width="32" height="28" rx="10" />
+				<rect x="112" y="34" width="32" height="28" rx="10" />
+			</g>
+			<rect x="72" y="146" width="56" height="14" rx="4" fill="#3a3a3a" />
+			<rect x="118" y="139" width="14" height="10" rx="3" fill="#7bc043" />
+			<rect x="84" y="158" width="10" height="16" rx="3" fill="#3a3a3a" />
+			<g fill="#ff4fa3"><circle cx="38" cy="120" r="7" /><circle cx="30" cy="111" r="3" /></g>
+			<g fill="#4cc9f0"><circle cx="162" cy="108" r="6" /><circle cx="170" cy="99" r="3" /></g>
+		{:else if look === 'karts'}
+			<path d="M52 40 Q56 0 100 0 Q144 0 148 40 Z" fill="#e63946" />
+			<path d="M52 40 H148 M100 2 V40" stroke="#fff" stroke-width="5" />
+			<circle cx="100" cy="158" r="22" fill="none" stroke="#333" stroke-width="7" />
+			<path d="M78 158 H122 M100 158 V180" stroke="#333" stroke-width="5" />
+			<circle cx="100" cy="158" r="6" fill="#e63946" />
+		{:else if look === 'barranca'}
+			<ellipse cx="100" cy="34" rx="56" ry="8" fill="#b08850" />
+			<path d="M70 34 Q72 6 100 6 Q128 6 130 34 Z" fill="#c9a26a" />
+			<rect x="70" y="26" width="60" height="6" fill="#6b4a2a" />
+			<path d="M62 120 L84 170 M138 120 L116 170" stroke="#8a5a2b" stroke-width="5" />
+			<rect x="86" y="142" width="28" height="36" rx="10" fill="#4f8a5b" />
+			<rect x="94" y="136" width="12" height="8" rx="2" fill="#333" />
+		{:else if look === 'acuario'}
+			<g fill="none" stroke="#6fb6dd" stroke-width="2"><circle cx="150" cy="30" r="5" /><circle cx="160" cy="14" r="7" /><circle cx="146" cy="2" r="3" /></g>
+			<circle cx="100" cy="160" r="24" fill="#9fd8f5" fill-opacity="0.8" stroke="#6fb6dd" stroke-width="2" />
+			<path d="M80 146 H120" stroke="#6fb6dd" stroke-width="3" />
+			<path d="M92 162 q8 -8 16 0 q-8 8 -16 0 Z M108 162 l7 -5 v10 Z" fill="#ff8c1a" />
+		{:else if look === 'boliche'}
+			<path d="M34 196 Q26 170 34 158 Q30 146 36 140 Q42 146 38 158 Q46 170 38 196 Z" fill="#fff" stroke="#bbb" />
+			<path d="M33 151 h6" stroke="#e63946" stroke-width="3" />
+			<circle cx="100" cy="162" r="20" fill="#3b2a6b" />
+			<g fill="#1b1236"><circle cx="94" cy="154" r="3" /><circle cx="103" cy="152" r="3" /><circle cx="99" cy="161" r="3" /></g>
+		{:else if look === 'colomos'}
+			<path d="M100 30 Q86 6 104 -4 Q118 14 100 30 Z" fill="#3f9b4b" />
+			<path d="M30 190 L18 190 L30 170 L22 170 L34 148 L46 170 L38 170 L50 190 L38 190 Z" fill="#2f7a4f" />
+			<g fill="#3a3a3a"><rect x="78" y="146" width="18" height="28" rx="6" /><rect x="104" y="146" width="18" height="28" rx="6" /><rect x="94" y="152" width="12" height="8" /></g>
+			<g fill="#9fd8f5"><circle cx="87" cy="170" r="5" /><circle cx="113" cy="170" r="5" /></g>
+		{:else if look === 'pintar'}
+			<ellipse cx="96" cy="30" rx="34" ry="12" fill="#c8384f" />
+			<path d="M96 18 v-6" stroke="#c8384f" stroke-width="4" stroke-linecap="round" />
+			<path d="M72 160 Q72 138 100 138 Q130 138 130 158 Q130 176 108 174 Q100 172 102 180 Q102 188 92 186 Q72 182 72 160 Z" fill="#e8c48f" />
+			<circle cx="86" cy="152" r="5" fill="#e63946" /><circle cx="100" cy="146" r="5" fill="#ffd23f" />
+			<circle cx="114" cy="150" r="5" fill="#4cc9f0" /><circle cx="118" cy="162" r="5" fill="#6cc24a" />
+			<path d="M140 168 L162 120" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round" />
+			<path d="M160 124 l6 -12 l4 2 l-6 12 Z" fill="#7b5cd6" />
+		{:else if look === 'alfareria'}
+			<path d="M62 30 Q100 10 138 30 L134 37 Q100 20 66 37 Z M138 30 l12 6 l-10 4 Z" fill="#7b5cd6" />
+			<path d="M86 140 h28 q-2 6 -6 8 q18 10 12 26 q-4 12 -20 12 q-16 0 -20 -12 q-6 -16 12 -26 q-4 -2 -6 -8 Z" fill="#c8693a" />
+			<path d="M84 166 h32" stroke="#a24f24" stroke-width="2" />
+			<circle cx="146" cy="92" r="4" fill="#c8693a" />
 		{:else if look === 'sorpresa'}
 			<path d="M82 34 L100 -2 L118 34 Z" fill="#7b5cd6" /><circle cx="100" cy="3" r="6" fill="#ffd23f" />
 			<rect x="74" y="142" width="52" height="42" rx="4" fill="#7b5cd6" />
