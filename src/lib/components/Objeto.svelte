@@ -58,6 +58,13 @@
 		<!-- hojita seca -->
 		<path d="M104 30 Q84 18 92 0 Q114 6 104 30 Z" fill="#d9822b" />
 		<path d="M104 30 Q98 14 93 2" stroke="#8a4b20" stroke-width="2" fill="none" />
+	{:else if temporada === 'sanvalentin'}
+		<!-- diadema con antenitas de corazón -->
+		<path d="M60 36 Q100 14 140 36" fill="none" stroke="#e5446d" stroke-width="4" />
+		<path d="M82 25 Q76 14 70 8 M118 25 Q124 14 130 8" fill="none" stroke="#2f3544" stroke-width="2" />
+		{#each [70, 130] as x (x)}
+			<path d="M{x} 12 l-9 -9 a5 5 0 0 1 9 -6 a5 5 0 0 1 9 6 Z" fill="#e5446d" />
+		{/each}
 	{/if}
 	<rect x="72" y="136" width="56" height="36" rx="4" fill="#fff6e3" stroke="#caa86a" stroke-width="2" />
 	<path d="M72 138 L100 157 L128 138" fill="none" stroke="#caa86a" stroke-width="2" />
@@ -120,7 +127,7 @@
 	{:else}
 		<!-- bolsa de compras vacía (solo vinimos a ver) -->
 		<path d="M88 146 q0 -14 12 -14 q12 0 12 14" fill="none" stroke="#8a5a2b" stroke-width="3" />
-		<path d="M76 146 h48 l-4 38 h-40 Z" fill={temporada === 'verano' ? '#4cc9f0' : temporada === 'otono' ? '#d9822b' : '#ff8fb1'} />
+		<path d="M76 146 h48 l-4 38 h-40 Z" fill={temporada === 'verano' ? '#4cc9f0' : temporada === 'otono' ? '#d9822b' : temporada === 'sanvalentin' ? '#e5446d' : '#ff8fb1'} />
 		<text x="100" y="172" text-anchor="middle" font-size="16" fill="#fff">♥</text>
 	{/if}
 {:else if look === 'calentar'}

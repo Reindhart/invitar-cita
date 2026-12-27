@@ -10,22 +10,27 @@ export const ANIMALES = {
 
 export type Animal = keyof typeof ANIMALES;
 
-export const TEMPORADAS = ['primavera', 'verano', 'otono', 'invierno'] as const;
+export const TEMPORADAS = ['primavera', 'verano', 'otono', 'invierno', 'sanvalentin'] as const;
 export type Temporada = (typeof TEMPORADAS)[number];
 
 export const esAnimal = (v: unknown): v is Animal => typeof v === 'string' && Object.hasOwn(ANIMALES, v);
 export const esTemporada = (v: unknown): v is Temporada => TEMPORADAS.includes(v as Temporada);
 
-const limpio = (v: string | null) => (v ?? '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+// Sin mayúsculas, acentos ni espacios: 'San Valentín' → 'sanvalentin'.
+const limpio = (v: string | null) => (v ?? '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
 
-// ?animal=gato&temporada=otoño&sfw → { animal: 'gato', temporada: 'otono', sfw: true }.
+// Temporada de cada mes (0 = enero), para cuando la URL no dice cuál.
+const POR_MES: Temporada[] = ['invierno', 'sanvalentin', 'primavera', 'primavera', 'primavera', 'verano', 'verano', 'verano', 'otono', 'otono', 'otono', 'invierno'];
+export const temporadaDelMes = (mes = new Date().getMonth()) => POR_MES[mes];
+
+// ?animal=gato&temporada=otoño&sfw (sin temporada: la del mes actual) → { animal: 'gato', temporada: 'otono', sfw: true }.
 // Sin mayúsculas ni acentos: ?animal=Pingüino vale.
-export function opcionesDeUrl(parametros: Pick<URLSearchParams, 'get' | 'keys'>) {
+export function opcionesDeUrl(parametros: Pick<URLSearchParams, 'get' | 'keys'>, mes?: number) {
 	const animal = limpio(parametros.get('animal'));
 	const temporada = limpio(parametros.get('temporada'));
 	return {
 		animal: esAnimal(animal) ? animal : ('pinguino' as Animal),
-		temporada: esTemporada(temporada) ? temporada : ('invierno' as Temporada),
+		temporada: esTemporada(temporada) ? temporada : temporadaDelMes(mes),
 		sfw: [...parametros.keys()].some((k) => k.toLowerCase() === 'sfw')
 	};
 }

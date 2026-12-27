@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { MY_MAIL, RESEND_API_KEY } from '$app/env/private';
-import { esAnimal, esTemporada } from '#lib/animales.ts';
+import { esAnimal, esTemporada, temporadaDelMes } from '#lib/animales.ts';
 import { esCorreo, esFechaValida } from '#lib/cita.ts';
 import { cartaHtml, correoHtml, imagenDe, lookDe } from '#lib/correo.ts';
 import { esperaPara } from '#lib/limite.ts';
@@ -18,7 +18,7 @@ export async function POST({ request, getClientAddress }) {
 	const datos = await request.json().catch(() => null);
 	const { plan, fecha, correo, mensaje, animal, temporada } = datos ?? {};
 	const mascota = esAnimal(animal) ? animal : 'pinguino';
-	const epoca = esTemporada(temporada) ? temporada : 'invierno';
+	const epoca = esTemporada(temporada) ? temporada : temporadaDelMes();
 
 	const planValido = typeof plan === 'string' && plan.trim() !== '' && plan.length <= 200;
 	const carta = mensaje !== undefined;

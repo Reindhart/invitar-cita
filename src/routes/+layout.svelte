@@ -8,7 +8,7 @@
 
 	let { children }: LayoutProps = $props();
 	let oscuro = $state(false);
-	// ?temporada=primavera|verano|otono|invierno cambia el fondo animado.
+	// ?temporada=primavera|verano|otono|invierno|sanvalentin cambia el fondo animado; sin ella, la del mes.
 	const { temporada } = opcionesDeUrl(page.url.searchParams);
 
 	onMount(() => {

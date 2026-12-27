@@ -6,7 +6,7 @@ import { celdasDelMes, esCorreo, esFechaValida, escaparHtml, lugarLejos } from '
 import { cartaHtml, correoHtml, imagenDe, lookDe } from './correo.ts';
 import { esperaPara } from './limite.ts';
 import { PLANES } from './planes.ts';
-import { ANIMALES, TEMPORADAS, opcionesDeUrl } from './animales.ts';
+import { ANIMALES, TEMPORADAS, opcionesDeUrl, temporadaDelMes } from './animales.ts';
 
 test('correo', () => {
 	assert.ok(esCorreo('a@b.com'));
@@ -75,10 +75,13 @@ test('máximo 12 peticiones cada 30 minutos por cliente', () => {
 
 test('animal y sfw desde la URL', () => {
 	const de = (q) => opcionesDeUrl(new URL(`http://x/${q}`).searchParams);
-	assert.deepEqual(de(''), { animal: 'pinguino', temporada: 'invierno', sfw: false });
+	assert.deepEqual(de(''), { animal: 'pinguino', temporada: temporadaDelMes(), sfw: false });
+	assert.equal(opcionesDeUrl(new URLSearchParams(''), 1).temporada, 'sanvalentin');
+	assert.equal(de('?temporada=San Valentín').temporada, 'sanvalentin');
+	assert.deepEqual([0, 1, 2, 4, 5, 7, 8, 10, 11].map(temporadaDelMes), ['invierno', 'sanvalentin', 'primavera', 'primavera', 'verano', 'verano', 'otono', 'otono', 'invierno']);
 	assert.deepEqual(de('?animal=Pingüino&SFW&temporada=Otoño'), { animal: 'pinguino', temporada: 'otono', sfw: true });
 	assert.deepEqual(de('?animal=gato&sfw=1&temporada=verano'), { animal: 'gato', temporada: 'verano', sfw: true });
-	assert.equal(de('?temporada=monzon').temporada, 'invierno');
+	assert.equal(opcionesDeUrl(new URLSearchParams('?temporada=monzon'), 6).temporada, 'verano');
 	assert.equal(de('?animal=dragon').animal, 'pinguino');
 	assert.equal(de('?animal=toString').animal, 'pinguino');
 });
