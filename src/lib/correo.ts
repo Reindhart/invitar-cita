@@ -1,12 +1,18 @@
+import { ANIMALES, type Animal, type Temporada } from './animales.ts';
 import { escaparHtml, fechaLarga } from './cita.ts';
-import { PLANES, type Look } from './planes.ts';
+import { DE_TEMPORADA, PLANES, type Look } from './planes.ts';
 
 // "Sugerencia: …" no coincide con ningún nombre.
 export const lookDe = (plan: string): Look => PLANES.find((p) => p.nombre === plan)?.look ?? 'sugerencia';
 
+// Ruta de la imagen del correo dentro de assets/mascotas, sin extensión.
+export function imagenDe(animal: Animal, look: Look, temporada: Temporada) {
+	return DE_TEMPORADA.includes(look) && temporada !== 'invierno' ? `${animal}/${look}-${temporada}` : `${animal}/${look}`;
+}
+
 // Tablas y estilos en línea: es lo que respetan los clientes de correo.
-// `cid:croco` es la imagen adjunta del cocodrilo.
-export function correoHtml(plan: string, fecha: string) {
+// `cid:mascota` es la imagen adjunta de la mascota.
+export function correoHtml(plan: string, fecha: string, animal: Animal = 'pinguino') {
 	const dia = fechaLarga(fecha);
 	const etiqueta = 'margin:0;font-size:12px;text-transform:uppercase;color:#9a8287;';
 	const dato = 'margin:2px 0 12px;font-size:16px;font-weight:bold;';
@@ -15,7 +21,7 @@ export function correoHtml(plan: string, fecha: string) {
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:440px;background:#fffaf7;border:1px solid #e6d3d4;border-radius:20px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:#4a2b31;">
 <tr><td align="center" style="padding:28px 24px;">
-	<img src="cid:croco" width="220" height="220" alt="Cocodrilo feliz" style="display:block;border:0;">
+	<img src="cid:mascota" width="220" height="220" alt="${ANIMALES[animal].nombre} feliz" style="display:block;border:0;">
 	<h1 style="margin:16px 0 8px;font-family:Georgia,serif;font-style:italic;font-weight:normal;font-size:34px;">¡Tenemos una cita!</h1>
 	<p style="margin:0 0 20px;">Ahora solo falta vernos y sonreír.</p>
 	<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e6d3d4;border-radius:10px;text-align:left;">

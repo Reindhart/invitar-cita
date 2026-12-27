@@ -1,11 +1,12 @@
 import { json } from '@sveltejs/kit';
 import { MY_MAIL, RESEND_API_KEY } from '$app/env/private';
+import { esAnimal, esTemporada } from '#lib/animales.ts';
 import { esCorreo, esFechaValida } from '#lib/cita.ts';
-import { cartaHtml, correoHtml, lookDe } from '#lib/correo.ts';
+import { cartaHtml, correoHtml, imagenDe, lookDe } from '#lib/correo.ts';
 import { esperaPara } from '#lib/limite.ts';
 
 // Van dentro del código del servidor: en Vercel no hay que leer archivos del disco.
-const CROCOS = import.meta.glob('../../../lib/assets/croco/*.png', {
+const IMAGENES = import.meta.glob('../../../lib/assets/mascotas/*/*.png', {
 	query: '?inline',
 	import: 'default',
 	eager: true
@@ -15,7 +16,9 @@ const CROCOS = import.meta.glob('../../../lib/assets/croco/*.png', {
 // con `mensaje` le manda la carta al anfitrión.
 export async function POST({ request, getClientAddress }) {
 	const datos = await request.json().catch(() => null);
-	const { plan, fecha, correo, mensaje } = datos ?? {};
+	const { plan, fecha, correo, mensaje, animal, temporada } = datos ?? {};
+	const mascota = esAnimal(animal) ? animal : 'pinguino';
+	const epoca = esTemporada(temporada) ? temporada : 'invierno';
 
 	const planValido = typeof plan === 'string' && plan.trim() !== '' && plan.length <= 200;
 	const carta = mensaje !== undefined;
@@ -49,13 +52,13 @@ export async function POST({ request, getClientAddress }) {
 					? { subject: '💌 Te escribieron una carta', html: cartaHtml(mensaje, plan, fecha) }
 					: {
 							subject: '✨ ¡Cita Confirmada! ✨',
-							html: correoHtml(plan, fecha),
+							html: correoHtml(plan, fecha, mascota),
 							attachments: [
 								{
-									filename: 'cocodrilo.png',
-									content_id: 'croco',
+									filename: `${mascota}.png`,
+									content_id: 'mascota',
 									// El data URL sin su prefijo es el base64 que pide Resend.
-									content: String(CROCOS[`../../../lib/assets/croco/${lookDe(plan)}.png`]).split(',')[1]
+									content: String(IMAGENES[`../../../lib/assets/mascotas/${imagenDe(mascota, lookDe(plan), epoca)}.png`]).split(',')[1]
 								}
 							]
 						})

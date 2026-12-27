@@ -1,11 +1,15 @@
 <script lang="ts">
 	import '../app.css';
-	import Nieve from '#lib/components/Nieve.svelte';
+	import { page } from '$app/state';
+	import { opcionesDeUrl } from '#lib/animales.ts';
+	import Ambiente from '#lib/components/Ambiente.svelte';
 	import { onMount } from 'svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 	let oscuro = $state(false);
+	// ?temporada=primavera|verano|otono|invierno cambia el fondo animado.
+	const { temporada } = opcionesDeUrl(page.url.searchParams);
 
 	onMount(() => {
 		oscuro = document.documentElement.dataset.theme === 'noche';
@@ -27,7 +31,7 @@
 	<title>Una cita</title>
 </svelte:head>
 
-<Nieve />
+<Ambiente {temporada} />
 
 <header class="mx-auto flex w-full max-w-md items-center justify-between px-4 pt-3 lg:max-w-5xl">
 	<span class="font-serif text-xl italic"><span class="text-primary">♥</span> una cita.</span>

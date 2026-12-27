@@ -19,9 +19,9 @@
 
 <div class="rounded-box border-base-300 bg-base-200 suave w-full border p-3 shadow-sm">
 	<div class="mb-2 flex items-center justify-between">
-		<button type="button" class="btn btn-ghost btn-sm" aria-label="Mes anterior" disabled={mes <= minimo.slice(0, 7)} onclick={() => mover(-1)}>‹</button>
+		<button type="button" class="btn btn-circle btn-primary text-2xl" aria-label="Mes anterior" disabled={mes <= minimo.slice(0, 7)} onclick={() => mover(-1)}>‹</button>
 		<strong class="first-letter:uppercase inline-block" aria-live="polite">{titulo}</strong>
-		<button type="button" class="btn btn-ghost btn-sm" aria-label="Mes siguiente" onclick={() => mover(1)}>›</button>
+		<button type="button" class="btn btn-circle btn-primary text-2xl" aria-label="Mes siguiente" onclick={() => mover(1)}>›</button>
 	</div>
 	<div class="grid grid-cols-7 gap-1 text-center text-sm">
 		{#each ['L', 'M', 'X', 'J', 'V', 'S', 'D'] as d (d)}

@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { celdasDelMes, esCorreo, esFechaValida, escaparHtml, lugarLejos } from './cita.ts';
-import { cartaHtml, correoHtml, lookDe } from './correo.ts';
+import { cartaHtml, correoHtml, imagenDe, lookDe } from './correo.ts';
 import { esperaPara } from './limite.ts';
 import { PLANES } from './planes.ts';
+import { ANIMALES, TEMPORADAS, opcionesDeUrl } from './animales.ts';
 
 test('correo', () => {
 	assert.ok(esCorreo('a@b.com'));
@@ -46,9 +47,17 @@ test('correo con el disfraz del plan', () => {
 	assert.equal(lookDe('Picnic'), 'picnic');
 	assert.equal(lookDe('Sugerencia: ver luces'), 'sugerencia');
 	const html = correoHtml('<b>x</b>', '2026-12-21');
-	assert.ok(html.includes('cid:croco') && html.includes('Lunes, 21 de diciembre'));
+	assert.ok(html.includes('cid:mascota') && html.includes('Lunes, 21 de diciembre'));
 	assert.ok(!html.includes('<b>x</b>'));
-	for (const p of PLANES) assert.ok(existsSync(new URL(`./assets/croco/${p.look}.png`, import.meta.url)), p.look);
+	for (const a of Object.keys(ANIMALES))
+		for (const p of PLANES)
+			for (const t of TEMPORADAS) {
+				const ruta = imagenDe(a, p.look, t);
+				assert.ok(existsSync(new URL(`./assets/mascotas/${ruta}.png`, import.meta.url)), ruta);
+			}
+	assert.equal(imagenDe('gato', 'cena', 'verano'), 'gato/cena-verano');
+	assert.equal(imagenDe('gato', 'cena', 'invierno'), 'gato/cena');
+	assert.equal(imagenDe('gato', 'cine', 'verano'), 'gato/cine');
 });
 test('carta escapada y con saltos de línea', () => {
 	const html = cartaHtml('<img>\nhola', 'Picnic', '2026-12-21');
@@ -62,4 +71,14 @@ test('máximo 12 peticiones cada 30 minutos por cliente', () => {
 	assert.equal(esperaPara('b', 12 * min), 0);
 	assert.equal(esperaPara('a', 30 * min), 0);
 	assert.ok(esperaPara('a', 30 * min) > 0);
+});
+
+test('animal y sfw desde la URL', () => {
+	const de = (q) => opcionesDeUrl(new URL(`http://x/${q}`).searchParams);
+	assert.deepEqual(de(''), { animal: 'pinguino', temporada: 'invierno', sfw: false });
+	assert.deepEqual(de('?animal=Pingüino&SFW&temporada=Otoño'), { animal: 'pinguino', temporada: 'otono', sfw: true });
+	assert.deepEqual(de('?animal=gato&sfw=1&temporada=verano'), { animal: 'gato', temporada: 'verano', sfw: true });
+	assert.equal(de('?temporada=monzon').temporada, 'invierno');
+	assert.equal(de('?animal=dragon').animal, 'pinguino');
+	assert.equal(de('?animal=toString').animal, 'pinguino');
 });

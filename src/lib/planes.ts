@@ -24,3 +24,6 @@ export const PLANES = [
 ] as const;
 
 export type Look = (typeof PLANES)[number]['look'];
+
+// Disfraces que cambian fuera del invierno (y tienen imagen propia para el correo).
+export const DE_TEMPORADA: readonly Look[] = ['cena', 'chocolate', 'mercado'];

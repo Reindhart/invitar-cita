@@ -5,7 +5,9 @@
 	import { PATRON_CORREO, fechaLarga, lugarLejos } from '#lib/cita.ts';
 	import Carta from '#lib/components/Carta.svelte';
 	import Calendario from '#lib/components/Calendario.svelte';
-	import Cocodrilo from '#lib/components/Cocodrilo.svelte';
+	import { page } from '$app/state';
+	import { opcionesDeUrl } from '#lib/animales.ts';
+	import Mascota from '#lib/components/Mascota.svelte';
 	import { PLANES, SUGERENCIA } from '#lib/planes.ts';
 
 	const PASOS = [
@@ -34,7 +36,9 @@
 	// "Sorpréndeme" y "Sugiere algo" (las 2 últimas) salen en todas las páginas.
 	const POR_PAGINA = 6;
 	const FIJOS = PLANES.slice(-2);
-	const NORMALES = PLANES.slice(0, -2);
+	// ?animal=gato|perro|pinguino cambia la mascota; ?sfw quita el plan atrevido.
+	const { animal, temporada, sfw } = opcionesDeUrl(page.url.searchParams);
+	const NORMALES = PLANES.slice(0, -2).filter((p) => !(sfw && p.look === 'calentar'));
 	const PAGINAS = Math.ceil(NORMALES.length / POR_PAGINA);
 	let pagina = $state(0);
 	const visibles = $derived([...NORMALES.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA), ...FIJOS]);
@@ -138,7 +142,7 @@
 			const res = await fetch('/api/confirmar', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ plan, fecha, ...extra })
+				body: JSON.stringify({ plan, fecha, animal, temporada, ...extra })
 			});
 			return res.ok ? 'ok' : res.status === 429 ? 'limite' : 'error';
 		} catch {
@@ -185,7 +189,7 @@
 		<p class="bg-base-200 border-base-300 rounded-full border px-4 py-1 font-serif text-sm italic shadow-sm" aria-live="polite">
 			{frase}
 		</p>
-		<Cocodrilo {animo} look={etapa >= 3 ? elegido?.look : undefined} />
+		<Mascota {animal} {temporada} {animo} look={etapa >= 3 ? elegido?.look : undefined} />
 		</div>
 
 		{#key etapa}
